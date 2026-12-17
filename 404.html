@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ふみくじ文庫に名前が変わりました</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fumikuji.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="ふみくじ文庫">
+<meta property="og:url" content="https://fumikuji.com/">
+<meta property="og:image" content="https://fumikuji.com/ogp.png">
+<style>
+  html,body{margin:0;height:100%;background:#fff;color:#111}
+  body{display:flex;align-items:center;justify-content:center;text-align:center;
+       font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:2;letter-spacing:.08em}
+  a{color:#111}
+</style>
+</head>
+<body>
+<main>
+  <p>ひとくち文庫は<br>「ふみくじ文庫」に名前が変わりました。</p>
+  <p><a id="go" href="https://fumikuji.com/">fumikuji.com へ</a></p>
+</main>
+<script>
+// 2026-12-17：ひとくち文庫は「ふみくじ文庫」に改名し、fumikuji.com へ移った。
+// この端末の hitokuchibunko.com に残っているいいね・履歴・読んだ数・記録用の番号・表示設定を
+// 「#import=…」に入れて新しい場所へ送る。受け取る側（fumikuji.com の app.js）は、まだ記録がない端末のときだけ取り込む。
+// ここに記録がなく、古い smsususu.github.io/hitokuchi/ から「#import=…」付きで来たときは、それをそのまま渡す。
+(function () {
+  var to = "https://fumikuji.com/";
+  var tail = "";
+  try {
+    var st = localStorage.getItem("hitokuchi_state_v2");
+    if (st) {
+      var d = { v: 1, state: st };
+      var uid = localStorage.getItem("atogaki_uid"); if (uid) d.uid = uid;
+      var g = localStorage.getItem("atogaki_group"); if (g) d.group = g;
+      var fs = localStorage.getItem("atogaki_fontsize"); if (fs) d.fontsize = fs;
+      var th = localStorage.getItem("atogaki_theme"); if (th) d.theme = th;
+      var bytes = new TextEncoder().encode(JSON.stringify(d)), bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      tail = "#import=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+  } catch (e) {}
+  if (!tail) {
+    var m = /^#import=[A-Za-z0-9_-]+$/.exec(location.hash || "");
+    if (m) tail = m[0];
+  }
+  to += tail;
+  document.getElementById("go").href = to;
+  location.replace(to);
+})();
+</script>
+</body>
+</html>
